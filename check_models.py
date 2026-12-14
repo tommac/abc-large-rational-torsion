@@ -1,4 +1,5 @@
 """Exact symbolic and PARI checks for the large-torsion families."""
+from argparse import ArgumentParser
 from json import loads
 from math import gcd, lcm
 from subprocess import run
@@ -126,6 +127,10 @@ def numerical_checks():
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--symbolic-only", action="store_true", help="Run the symbolic checks without PARI/GP.")
+    options = parser.parse_args()
     symbolic_checks()
     print("Discriminant, resultants, quadratic substitution and doubling identities verified.")
-    numerical_checks()
+    if not options.symbolic_only:
+        numerical_checks()

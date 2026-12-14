@@ -21,3 +21,5 @@ python3 check_models.py
 The script checks polynomial and doubling identities symbolically and uses PARI/GP to verify sample torsion groups and local reduction data. The general theorems are established by the written proofs. They have not been formalized in Lean.
 
 To build the PDF with LaTeX, run `pdflatex abc-torsion.tex` twice. The manuscript uses standard AMS LaTeX packages and has no external bibliography file.
+
+The certXiv replay runs `python3 check_models.py --symbolic-only`. This mode verifies the symbolic identities and needs neither PARI/GP nor network access during the check.
