@@ -1,0 +1,56 @@
+abc torsion preprint revision verification
+UTC time: 2026-12-14T07:24:58.173537+00:00
+Source commit: 050f95dda51beda17b13da3daba62c09828af94b
+Parent commit: 7b5001be776e19560bd11e4df5ffacd22ba27393
+Python: 3.9.6
+SymPy: 1.14.0 / mpmath: 1.3.0
+Platform: macOS-26.7.3-arm64-arm-64bit
+Scope: symbolic identities and sampled arithmetic. The general theorem is proved in the manuscript.
+Local host replay supplied installed SymPy and mpmath bytes on PYTHONPATH.
+
+abc-torsion.tex SHA-256: d18cfe8af2ca2a5afe633895aefa227305a3b0f8326de723bf28f80ac3e1e001
+check_models.py SHA-256: b0f2c30ef15e87bba70be895dff87d6764210c58fdafc09d69d8d5830b47eba4
+certxiv.json SHA-256: 4ad2f350ed33af9a9a0512c0c993a08f2541755a322c59c4f93053be889ad649
+requirements.txt SHA-256: 25f9f1fb1988b230147a1d3092d34e09c069eb7a6c6d6df46b3973b9f2d36efc
+README.md SHA-256: 5c9dc520015ac8a0394b52fdfb53bdb0233741b118522c99be915c4143204c72
+review-response.md SHA-256: 9a6f12701dc3e53558c33586e70760d27596bf27c8ab220f7873c62a7fada62c
+
+PARI/GP version
+Invocation: gp --version
+Exit status: 0 (expected 0)
+stdout:
+(empty)
+stderr:
+                  GP/PARI CALCULATOR Version 2.17.3 (released)
+         arm64 running darwin (aarch64/GMP-6.3.0 kernel) 64-bit version
+      compiled: Nov 11 2025, Apple clang version 17.0.0 (clang-1700.4.4.1)
+                           threading engine: pthread
+                (readline v8.3 disabled, extended help enabled)
+
+Symbolic-only replay entry point
+Invocation: PYTHONPATH=<local SymPy/mpmath package directory> python3 -s -B check_models.py --symbolic-only
+Exit status: 0 (expected 0)
+stdout:
+Verified symbolic identities for both models, their torsion calculations and the radical substitution.
+stderr:
+(empty)
+
+Full PARI/GP sample check
+Invocation: python3 -B check_models.py
+Exit status: 0 (expected 0)
+stdout:
+Verified symbolic identities for both models, their torsion calculations and the radical substitution.
+Sample grid n=4: 36 primitive inputs, 72 models, primes [2, 3].
+Sample grid n=20: 36 primitive inputs, 72 models, primes [2, 3, 5].
+Verified 144 model specializations and 360 split multiplicative places.
+Scope: sampled arithmetic, not a machine proof of the general theorems.
+stderr:
+(empty)
+
+Negative test: optimized Python must refuse verification
+Invocation: python3 -O -B check_models.py --symbolic-only
+Exit status: 1 (expected 1)
+stdout:
+(empty)
+stderr:
+Run without Python optimization so verification assertions are active.

@@ -1,0 +1,115 @@
+{
+  "machine_audit": {
+    "all_verified": false,
+    "citations": [
+      {
+        "arxiv_id": null,
+        "cite_key": "Barrios",
+        "doi": "10.1016/j.jnt.2022.07.009",
+        "doi_url": "https://doi.org/10.1016/j.jnt.2022.07.009",
+        "raw_title": "Good elliptic curves with a specified torsion subgroup",
+        "resolved_title": "Good elliptic curves with a specified torsion subgroup",
+        "resolver": "crossref",
+        "similarity": 1,
+        "status": "verified"
+      },
+      {
+        "arxiv_id": null,
+        "cite_key": "BarriosRoy",
+        "doi": "10.2140/pjm.2022.318.1",
+        "doi_url": "https://doi.org/10.2140/pjm.2022.318.1",
+        "raw_title": "Local data of rational elliptic curves with nontrivial torsion",
+        "resolved_title": "Local data of rational elliptic curves with nontrivial torsion",
+        "resolver": "crossref",
+        "similarity": 1,
+        "status": "verified"
+      },
+      {
+        "arxiv_id": null,
+        "cite_key": "Kubert",
+        "doi": "10.1112/plms/s3-33.2.193",
+        "doi_url": "https://doi.org/10.1112/plms/s3-33.2.193",
+        "raw_title": "Universal bounds on the torsion of elliptic curves",
+        "resolved_title": "Universal Bounds on the Torsion of Elliptic Curves",
+        "resolver": "crossref",
+        "similarity": 1,
+        "status": "verified"
+      },
+      {
+        "arxiv_id": null,
+        "cite_key": "Mazur",
+        "doi": "10.1007/bf02684339",
+        "doi_url": "https://doi.org/10.1007/bf02684339",
+        "raw_title": "Modular curves and the Eisenstein ideal",
+        "resolved_title": "Modular curves and the Eisenstein ideal",
+        "resolver": "openalex",
+        "similarity": 1,
+        "status": "verified"
+      },
+      {
+        "arxiv_id": null,
+        "cite_key": "Silverman",
+        "doi": "10.1007/978-0-387-09494-6",
+        "doi_url": "https://doi.org/10.1007/978-0-387-09494-6",
+        "raw_title": "The Arithmetic of Elliptic Curves",
+        "resolved_title": "The Arithmetic of Elliptic Curves",
+        "resolver": "crossref",
+        "similarity": 1,
+        "status": "verified"
+      },
+      {
+        "arxiv_id": null,
+        "cite_key": "Oesterle",
+        "doi": null,
+        "raw_title": "Nouvelles approches du « théorème » de Fermat",
+        "resolved_title": "THÉORIE DES NOMBRES. – Mémoire sur de nouvelles formules relatives à la théorie des polynômes radicaux, et sur le dernier théorème de Fermat",
+        "resolver": "crossref-title",
+        "similarity": 0.405,
+        "status": "unresolved"
+      },
+      {
+        "arxiv_id": null,
+        "cite_key": "Tate",
+        "doi": "10.1007/BFb0097582",
+        "doi_url": "https://doi.org/10.1007/BFb0097582",
+        "raw_title": "Algorithm for determining the type of a singular fiber in an elliptic pencil",
+        "resolved_title": "Algorithm for determining the type of a singular fiber in an elliptic pencil",
+        "resolver": "crossref",
+        "similarity": 1,
+        "status": "verified"
+      },
+      {
+        "arxiv_id": null,
+        "cite_key": "vF",
+        "doi": "10.1016/j.jnt.2020.10.020",
+        "doi_url": "https://doi.org/10.1016/j.jnt.2020.10.020",
+        "raw_title": "Two restricted ABC conjectures",
+        "resolved_title": "Two restricted ABC conjectures",
+        "resolver": "crossref",
+        "similarity": 1,
+        "status": "verified"
+      }
+    ],
+    "status_key": {
+      "ghost_doi": "the identifier does not exist in any registry",
+      "lookup_failed": "an unresolved reference whose resolver is network-timeout, or ends in -http-error, -unreadable-answer or -queue-timeout, was not checked at all: the registry did not answer, even when asked again; summary.lookup_failed counts them; check again later",
+      "mismatch": "the identifier exists but belongs to a different work",
+      "unresolved": "no identifier and no close title match, a DOI registered by an agency whose records certXiv cannot read, or a registry did not answer or could not be asked in time; not evidence that the reference is fake",
+      "verified": "found in a registry and the title matches"
+    },
+    "summary": {
+      "ghost_or_mismatch": 0,
+      "lookup_failed": 0,
+      "total": 8,
+      "unparsed": 0,
+      "unresolved": 1,
+      "verified": 7
+    },
+    "unparsed_lines": null
+  },
+  "manual_check": {
+    "cite_key": "Oesterle",
+    "archive": "https://www.numdam.org/item/SB_1987-1988__30__165_0/",
+    "finding": "Numdam identifies Joseph Oesterlé, Astérisque 161–162 (1988), exposé 694, pp. 165–186. Section 3 explicitly states and proves the equivalences of Conjectures 3, 4, and 4′. Retain the primary archive link."
+  }
+}
