@@ -6,10 +6,11 @@ pdftitle={The abc Conjecture on Semistable Elliptic Curves with Large Rational T
   pdfauthor={Tom Maciejewski}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\rad}{\operatorname{rad}}
 \title[The abc conjecture and large rational torsion]{The \texorpdfstring{$abc$}{abc} Conjecture on Semistable Elliptic Curves with Large Rational Torsion}
 \author{Tom Maciejewski}
-\date{December 14, 2026}
+\date{December 14, 2026. Revised draft}
 \subjclass[2020]{11D75, 11G05}
 \keywords{$abc$ conjecture, modified Szpiro conjecture, elliptic curves, rational torsion, semistable reduction}
 \begin{document}
@@ -24,10 +25,11 @@ split multiplicative reduction with prescribed lower bounds on their
 Tamagawa numbers. For any $\delta>0$ either family can be chosen to
 have $O(B^\delta)$ distinct curves of multiplicative $j$-height
 at most $B$.
-We prove the equivalence by an explicit transformation that preserves
-the logarithmic $abc$ defect up to a bounded loss. Unconditionally,
-the ordinary ratio $|\Delta_{\min}|/N^6$ is unbounded in both
-families.
+For each fixed family, the output defect $h(j(E))/6-\log N(E)$
+is at least the input defect $\log(c/\rad(abc))$ minus a bounded
+family-dependent constant. Unconditionally, the ordinary ratio
+$|\Delta_{\min}|/N^6$ is unbounded in both families. The sharp
+$j$-height inequality remains open.
 \end{abstract}
 \maketitle
 
@@ -71,23 +73,63 @@ $abc$ conjecture.
 \end{enumerate}
 \end{theorem}
 
-The equivalence between $abc$ and the modified Szpiro
-conjecture is classical. The numerator as well as the denominator
-of $j$ contributes to the height used here. Barrios
-\cite[Theorems~4.8 and 5.1]{Barrios} constructs infinite
-sequences of curves with modified Szpiro ratio greater than
-$6$ for all rational torsion groups. Barrios and Roy
-\cite{BarriosRoy} give local reduction formulas for the same
-torsion types. Our quantitative statement transfers the defect
-of every input triple into two explicit subfamilies with
-prescribed local conditions, yielding a restricted conjecture
-equivalent to the original one. The normal forms used to impose
-torsion are classical \cite{Kubert}. By Mazur's classification
-\cite{Mazur} the two groups attain the maximum cyclic order and
-the maximum cardinality of rational torsion, respectively.
-Fixed power maps also appear in the divisibility restriction
-of $abc$ \cite{vF}. The quadratic substitution used here
-controls the conductor and the reduction at the small primes.
+\subsection*{Prior work and scope}
+
+Oesterl\'e \cite[\S3, Conjectures 3, 4 and 4$'$]{Oesterle}
+proves the equivalence of integer $abc$ with the modified
+Szpiro bound for all rational elliptic curves and with its
+restriction to all semistable rational elliptic curves. His
+invariant height is $\log\max(|c_4|^3,|c_6|^2)$ for a minimal
+model. On semistable curves, $\gcd(c_4^3,\Delta_{\min})=1$, so
+$h(j)=\log\max(|c_4|^3,|\Delta_{\min}|)$. The identity
+$c_4^3-c_6^2=1728\Delta_{\min}$ shows that these heights differ
+by at most an absolute constant. Theorem~\ref{main} restricts
+the semistable family in Conjecture~4$'$ to either of two
+explicit images, even after fixing split reduction and
+Tamagawa lower bounds at finitely many primes.
+
+Barrios \cite[\S2, Theorems 4.8 and 5.1]{Barrios}
+uses this invariant height divided by $\log N(E)$ as the
+modified Szpiro ratio. Theorem~4.8 iterates from a good
+positive $abc$ seed with torsion-dependent size and
+divisibility hypotheses, and Theorem~5.1 gives infinitely many
+curves of each of Mazur's fifteen torsion types with ratio
+greater than $6$. His conductor estimate
+\cite[Lemma~4.7]{Barrios} already exploits factors supported on
+$a$, $b$, and $a+b$ in a discriminant when the good seed has
+$a$ even. Theorem~\ref{main}
+starts with every primitive positive triple, with no lower
+bound on its quality, and retains a one-sided defect inequality
+with a constant independent of the triple. Corollary~\ref{ordinary}
+concerns the ordinary minimal discriminant and proves that
+$|\Delta_{\min}|/N^6$ is unbounded under the same local
+restrictions. This uses a separate estimate for the discriminant
+at balanced inputs.
+
+Barrios and Roy \cite[Introduction and Theorem~3.8, Table~8]{BarriosRoy}
+classify the additive case at $3$ for their $C_{12}$ family:
+when their model parameter $a$ has $v_3(a)\ge1$, the type is
+$I^*_{2v_3(a)-1}$ with conductor exponent $2$ and Tamagawa
+number $4$. They exclude $C_2\times C_8$ from their additive classification
+and cite its semistability. Their \S2 records the general
+relation between reduction and conductor exponents. Here we
+compute the nodal tangents in the two specific models at
+each prescribed prime. This gives split multiplicative reduction
+and the exact Tamagawa number as a multiple of $v_p(uv)$.
+
+The Tate normal form and the classification of rational
+torsion are classical \cite[Table~3]{Kubert}\cite{Mazur}.
+For the power map, van Frankenhuijsen
+\cite[Introduction, equations (21)--(24), Theorem~4.5]{vF}
+gives the number-field form of the divisibility restriction
+credited there to Ellenberg. Over $\mathbb Q$, with the
+archimedean condition omitted, a fixed power moves the input
+toward $0$, $1$, or $\infty$ modulo the specified prime powers.
+We use that local mechanism. The subsequent quadratic
+substitution sends all three residues to $0$ or $\infty$
+in the elliptic parameter and turns one discriminant factor
+into a square. These two features supply the split reduction
+and the degree-$15$ conductor estimate, respectively.
 
 \section{The model with a point of order twelve}
 
@@ -108,7 +150,11 @@ $A_2=-b_0L^2$, $A_3=-b_0L^3$, with
  c_0=-\frac{(s-1)(s^2-s+1)}{s^3(s+1)},\qquad
  b_0=-\frac{(s-1)(s^2+1)(s^2-s+1)}{s^4(s+1)^2}.
 \]
-Scaling by $v$ gives the homogeneous model above.
+The second scaling has parameter $v^4$: the isomorphism from
+the model at $(s,1)$ multiplies the $x$ and $y$ coordinates
+by $v^8$ and $v^{12}$, respectively. This multiplies the
+coefficients of weights $1$, $2$, and $3$ by $v^4$, $v^8$,
+and $v^{12}$, giving the homogeneous model above.
 On $y^2+(1-c_0)xy-b_0y=x^3-b_0x^2$, the point
 $P=(0,0)$ has $2P=(b_0,b_0c_0)$ and
 $3P=(c_0,b_0-c_0)$. Its doubling slope at $3P$ is
@@ -124,9 +170,10 @@ Writing $(x_6,y_6)$ for $6P$, the doubling formulas give
  y_6=-(\lambda+1-c_0)x_6-(b_0-c_0-\lambda c_0)+b_0 .
 \]
 Substituting gives $2y_6+(1-c_0)x_6-b_0=0$,
-so $6P$ is a finite point of order two. The point $2P$
-is finite and its corresponding expression is $b_0c_0\ne0$.
-Thus $P$ has order $12$.
+so $6P$ is a finite point of order two. The order of $P$ therefore divides $12$ and does not divide
+$6$, so it is $4$ or $12$. The point $2P$ is finite, and
+its corresponding expression is $b_0c_0\ne0$. This excludes
+order $4$, giving order $12$.
 
 The discriminant and the reduced form of its factors are
 \begin{align*}
@@ -173,7 +220,9 @@ excluded from $\gcd(C_4(u,v),D(u,v))$. The model is globally
 minimal and semistable: at each prime dividing the
 discriminant the $c_4$-invariant is a unit, which is the
 criterion for a minimal model with multiplicative reduction
-\cite[Chapter VII, \S5]{Silverman}. It follows that
+\cite[Chapter VII, Proposition~5.1]{Silverman}. Good primes
+have conductor exponent $0$ and multiplicative primes have
+exponent $1$ \cite[\S2]{BarriosRoy}. It follows that
 \[
        N(E)=\rad(D(u,v))=\rad(G(u,v)),\qquad
        h(j(E))=\log\max(|C_4(u,v)|^3,|D(u,v)|).
@@ -192,27 +241,42 @@ Its nodal tangents are $y=0$ and $y=-A_1x$, distinct and
 rational over the residue field. The reduction is split
 multiplicative. All discriminant factors other than the
 twelfth power of the vanishing coordinate are units.
-The Tamagawa number is the valuation of the minimal
-discriminant at this split multiplicative prime, proving
-the first assertion.
+At a split multiplicative prime of type $I_d$ the
+conductor exponent is $1$ and $c_p=d=v_p(\Delta_{\min})$
+\cite[Step 2]{Tate}. Here $d=12v_p(uv)$.
 
-For the conductor, the quadratic substitution satisfies
+\begin{lemma}[Conductor estimate]\label{radical}
+Put $Q=2x^2-2xy+y^2$. For either model the substitution gives
 \[
-           U^2+V^2=(2x^2-2xy+y^2)^2 .
+ N(E)\ll y^{15}\rad(xy(x-y))\le n\rad(abc)c^{16n-1},
 \]
-Thus when bounding $\rad(G(U,V))$ we can use a degree-$18$
-form instead of the degree-$20$ form $G(U,V)$. The product
-$UV=2xy(x-y)(2x-y)$ contributes the degree-$3$ factor
-$xy(x-y)$. The remaining homogeneous polynomial has degree
-$15$ and absolute value $O(y^{15})$ for $0<x<y$.
-Passing to $(u,v)$ can only remove prime divisors. Since
-$\rad(xy(x-y))\le n\rad(abc)c^{n-1}$, we obtain
+where the final bound, like the first, is up to an absolute constant.
+\end{lemma}
+
+\begin{proof}
+The identities $U^2+V^2=Q^2$ and $UV=2xy(x-y)(2x-y)$ isolate
+the input factor $xy(x-y)$ in the radical. The residual
+products, after replacing $Q^2$ by $Q$, are
+\begin{align*}
+ R_{12}(x,y)&=(2x-y)(U-V)(U+V)Q\\
+ &\qquad\cdot(U^2-4UV+V^2)(U^2-UV+V^2),\\
+ R_8(x,y)&=(2x-y)(U-V)(U+V)Q\\
+ &\qquad\cdot(U^2-2UV-V^2)(U^2+2UV-V^2).
+\end{align*}
+The reduced discriminant factors for the second model are
+derived in the next section. For either $T=12$ or $8$,
+$N(E)$ divides $\rad(2xy(x-y)R_T(x,y))$. Division by $d$
+in the specialization cannot introduce new prime divisors.
+Each $R_T$ has degree $15$. All factors are nonzero on
+$0<x/y\le1/16$: $2x-y<0$, $Q>0$, and $0<U/V<1/7$ rules
+out zeros of $U\pm V$ and of the displayed quadratic factors.
+Thus $|R_T(x,y)|\ll y^{15}$. Finally,
 \[
-               N(E)\ll y^{15}\rad(xy(x-y))
-                        \ll n\rad(abc)c^{16n-1}.
+ y-x=(c-a)H,\qquad
+ H=\sum_{i=0}^{n-1}c^{n-1-i}a^i\le nc^{n-1}.
 \]
-This saves exactly one factor of the input height on the
-logarithmic conductor scale.
+This gives $\rad(xy(x-y))\le\rad(abc)H$ and proves the bound.
+\end{proof}
 
 Since $0<x/y\le1/16$, we have
 $0<u/v\le15/112<1/7$ and $y^2/3\le v\le y^2$.
@@ -236,11 +300,20 @@ Start with
 \]
 The point $(L^2M^2,L^2M^2(L^2+M^2))$ doubles to $(0,0)$:
 the line of slope $L^2+M^2$ through the origin is tangent
-at that point. The three differences of its $x$-coordinate
-from the roots $0,-L^4,-M^4$ are
-$(LM)^2,(LW)^2,(MW)^2$. By the rational halving criterion
-for a split cubic \cite[Chapter X, \S1]{Silverman}, it has
-a rational half, of order eight. The roots give full
+at that point. Write $(x_0,y_0)$ for this point. The differences between
+$x_0$ and the three roots of the cubic are the squares
+of $r_1=-LM$, $r_2=LW$, and $r_3=MW$, whose product is $-y_0$.
+Put $\sigma=r_1+r_2+r_3$ and
+$\tau=r_1r_2+r_1r_3+r_2r_3=LMW(W-L-M)\ne0$.
+Substituting the line $y=-y_0-\sigma(x-x_0)$ into the
+cubic gives the intersection polynomial
+$(x-x_0)(x-x_0-\tau)^2$, obtained by subtracting the
+square of the line from the cubic.
+The line passes through the negative of $(x_0,y_0)$
+and is tangent at the rational point with $x=x_0+\tau$.
+That point doubles to $(x_0,y_0)$ by the chord-and-tangent
+law and has order eight.
+The roots give full
 rational two-torsion. Mazur's theorem identifies the exact
 torsion group here and gives $\mathbb Z/12\mathbb Z$ for
 the previous family.
@@ -263,9 +336,12 @@ $L^4=M^4$ in the residue field, then $c_4$ is a unit.
 This proves semistability and global minimality. At odd
 $p\in S$, $M$ vanishes and $L$ is a unit, giving split
 tangents $y=\pm L^2x$ in the starting model and
-$v_p(\Delta)=8v_p(uv)\ge8e_p$. At $2$ the integral model
+$v_p(\Delta)=8v_p(uv)\ge8e_p$. At $2$, $L^4\equiv1\pmod{16}$ and $4\mid M$, so both
+$X^2$ and $X$ coefficients are even. The integral model
 reduces to $Y^2+XY=X^3$ with split tangents, and
-$v_2(\Delta)=8(v_2(M)-1)=8v_2(uv)$.
+$v_2(\Delta)=8(v_2(M)-1)=8v_2(uv)$. Thus at each
+$p\in S$ the conductor exponent is $1$ and the Tamagawa
+number is $8v_p(uv)$ by \cite[Step 2]{Tate}.
 
 Using $L^2+M^2=W^2$, the reduced factors of the discriminant
 give
@@ -273,10 +349,8 @@ give
  N(E)\le 2\rad\bigl(uv(u-v)(u+v)(u^2-2uv-v^2)
                        (u^2+2uv-v^2)(u^2+v^2)\bigr).
 \]
-The binary form here has degree $10$ and contains
-$uv$ and $u^2+v^2$. Substitution of $(U,V)$ therefore gives
-the same conductor bound $N(E)\ll n\rad(abc)c^{16n-1}$,
-using the same square factor and removing $xy(x-y)$.
+This is the reduced discriminant used for $R_8$ in
+Lemma~\ref{radical}.
 The maximum of $|c_4|^3$ and $|\Delta|$ at the projective
 parameter again defines a height of degree $48$ with a
 bounded error: a common zero would force $L=M=0$ on the
@@ -306,10 +380,14 @@ The common divisor of the three terms divides $1728$.
 Indeed at bad primes $c_4$ is a unit, and at good primes
 the valuation of $1728\Delta$ is that of $1728$.
 After normalization and reordering, $abc$ applies to a
-positive primitive sum. Its radical is at most
-$6N(E)|c_4c_6|\le6N(E)M^{5/6}$. Thus
-$M\ll_\eta(N(E)M^{5/6})^{1+\eta}$.
-Allowing small enough $\eta>0$ gives
+positive primitive sum of height $\log(M/g)$, where
+$g\le1728$ is the common divisor. Its radical is at most
+$6N(E)|c_4c_6|\le6N(E)M^{5/6}$. Applying the opening
+formulation with $0<\theta<1/6$ gives
+$(M/g)^{1-\theta}\ll_\theta N(E)M^{5/6}$, hence
+$M^{1/6-\theta}\ll_\theta N(E)$. For a given
+$\varepsilon>0$ choose $\theta$ such that
+$(1/6-\theta)^{-1}\le6+\varepsilon$. Then
 $h(j(E))\le\log M\le(6+\varepsilon)\log N(E)+O_\varepsilon(1)$.
 If either invariant vanishes then $j$ is $0$ or $1728$,
 so the same bound is immediate. This proves Theorem~\ref{main}.
@@ -322,16 +400,16 @@ curves satisfying
 \]
 \end{corollary}
 \begin{proof}
-Take $a=1$, $c=3^{2^k}$, $b=c-1$. For $k\ge1$ one has
-$v_2(c-1)=k+2$ by factoring the difference of squares
-successively. Hence $c/\rad(abc)\gg 2^k$.
+Take $a=1$, $c=3^{2^k}$, $b=c-1$. For $k\ge1$ the valuation of $c-1$ at $2$ is $k+2$.
+It starts at $3$ for $k=1$ and increases by one at each
+squaring because $3^{2^k}+1\equiv2\pmod 8$. Hence $c/\rad(abc)\gg 2^k$.
 Theorem~\ref{main} gives
 $\exp(h(j(E))/6)/N(E)\gg_n2^k$ and
 $h(j(E))=96n\,2^k\log3+O(1)$. Raising the first bound
 to the sixth power proves the assertion.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{ordinary}
 For every choice of the local conditions in Theorem~\ref{main},
 each family contains infinitely many curves with
 \[
@@ -352,16 +430,24 @@ The same conductor estimate gives
                          \gg_n \left(\frac{c}{\rad(abc)}\right)^6.
 \]
 
-For $k\ge1$ put $m=4\cdot5^{k-1}$. By Dirichlet approximation,
-there are positive integers $i,j=O(m)$ with
-$0<d=|i\log 2-j\log 3|\le(log 3-\log 2)/(2m)$.
+For $k\ge1$ put $m=4\cdot5^{k-1}$ and take
+$Q_0=\lceil 2m\log 3/\log(3/2)\rceil$.
+Dirichlet approximation to $\log 2/\log 3$ gives
+$1\le i\le Q_0$ and an integer $j$ with
+$|i\log 2/\log 3-j|\le 1/Q_0$. Since $i\ge1$ and
+$1/Q_0<\log 2/\log 3$, we have $j\ge1$.
+Thus $i,j=O(m)$ and
+$0<d=|i\log 2-j\log 3|\le\log(3/2)/(2m)$.
 Also $d\ge1/\max(2^i,3^j)\ge\exp(-C m)$ for an absolute $C$,
 since $2^i$ and $3^j$ are distinct integers.
 Choose $q=\lceil\log 2/(md)\rceil$ and order
-$2^{imq},3^{jmq}$ as $A>B$. Then $2\le A/B<3$,
+$2^{imq},3^{jmq}$ as $A>B$. Then
+$\log 2\le mqd<\log 2+md\le\log 2+\tfrac12\log(3/2)<\log 3$.
+In particular $2\le A/B<3$. Also
 $\log A\le \exp(C' m)$ for an absolute $C'$, and
 $A\equiv B\equiv1\pmod{5^k}$.
-The primitive triple
+Since $A,B$ are coprime and of opposite parity, the
+following triple is primitive:
 \[
                     (A-B)^2+4AB=(A+B)^2
 \]
@@ -371,6 +457,9 @@ $5^k\mid A-B$. Hence $c/\rad(abc)\gg5^k\gg m$.
 On the output, $\log|\Delta_{\min}(E)|\ll_n\log A$, so
 $\log\log|\Delta_{\min}(E)|\ll_n m$.
 The displayed ratio bound now yields the claimed inequality.
+Both exponents are positive multiples of $m$, so $A$ and
+$\log|\Delta_{\min}(E)|=96n\log c+O_n(1)$ tend to infinity.
+This gives infinitely many distinct curves in each family.
 \end{proof}
 
 \section*{Verification and provenance}
@@ -379,13 +468,18 @@ SymPy and PARI/GP checks verify the symbolic identities and selected
 integer specializations, including instances of the local conditions.
 The proofs have not been formalized in Lean. OpenAI Codex assisted
 with exploratory calculations, proof development, drafting and the
-reproducibility files. This preprint develops a separate result from
-the congruence and prime-support investigations in \cite{EarlierABC}.
+reproducibility files. The TCB-2 replay runs only the symbolic
+identities. A separate full run records exact PARI/GP checks on
+the sampled specializations. The general theorem is proved
+in the text.
+
+The earlier congruence-certificate project recorded the
+divisibility $2^{k+2}\mid 3^{2^k}-1$ for $k\ge1$ in its Lean
+archive. The first corollary uses that same elementary input
+and transfers it to the two elliptic families.
+\href{https://certxiv.org/abs/certxiv:2612.00031v3}{Earlier project and code}.
 
 \begin{thebibliography}{9}
-\bibitem{EarlierABC} T. Maciejewski, \emph{Congruence certificates
-and infinite prime supports for the $S$-unit equation},
-\href{https://certxiv.org/abs/certxiv:2612.00031v3}{certXiv:2612.00031v3}.
 \bibitem{Barrios} A.~J. Barrios, \emph{Good elliptic curves with a
 specified torsion subgroup}, J. Number Theory 242 (2023), 21--43.
 \href{https://doi.org/10.1016/j.jnt.2022.07.009}{doi:10.1016/j.jnt.2022.07.009}.
@@ -401,6 +495,16 @@ of elliptic curves}, Proc. London Math. Soc. 33 (1976), 193--237.
 ideal}, Publ. Math. IH\'ES 47 (1977), 33--186.
 \bibitem{Silverman} J.~H. Silverman, \emph{The Arithmetic of
 Elliptic Curves}, 2nd ed., Springer, 2009.
+\href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}.
+\bibitem{Oesterle} J. Oesterl\'e, \emph{Nouvelles approches du
+« théorème » de Fermat}, Astérisque 161--162 (1988), Exp.~694,
+165--186.
+\href{https://www.numdam.org/item/SB_1987-1988__30__165_0/}{Numdam}.
+\bibitem{Tate} J. Tate, \emph{Algorithm for determining the type
+of a singular fiber in an elliptic pencil}, in Modular Functions
+of One Variable IV, Lecture Notes in Math. 476, Springer, 1975,
+33--52.
+\href{https://doi.org/10.1007/BFb0097582}{doi:10.1007/BFb0097582}.
 \bibitem{vF} M. van Frankenhuijsen, \emph{Two restricted ABC
 conjectures}, J. Number Theory 221 (2021), 424--446.
 \href{https://doi.org/10.1016/j.jnt.2020.10.020}{doi:10.1016/j.jnt.2020.10.020}.
