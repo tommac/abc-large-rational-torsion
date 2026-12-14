@@ -1,0 +1,408 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=1in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue,
+pdftitle={The abc Conjecture on Semistable Elliptic Curves with Large Rational Torsion},
+  pdfauthor={Tom Maciejewski}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rad}{\operatorname{rad}}
+\title[The abc conjecture and large rational torsion]{The \texorpdfstring{$abc$}{abc} Conjecture on Semistable Elliptic Curves with Large Rational Torsion}
+\author{Tom Maciejewski}
+\date{December 14, 2026}
+\subjclass[2020]{11D75, 11G05}
+\keywords{$abc$ conjecture, modified Szpiro conjecture, elliptic curves, rational torsion, semistable reduction}
+\begin{document}
+\begin{abstract}
+The integer $abc$ conjecture is equivalent to the sharp $j$-height
+bound $h(j(E))\le(6+\varepsilon)\log N(E)+O_\varepsilon(1)$ on a single
+explicit family of semistable elliptic curves over $\mathbb Q$ with
+torsion group $\mathbb Z/12\mathbb Z$, and likewise for the torsion
+group $\mathbb Z/2\mathbb Z\times\mathbb Z/8\mathbb Z$. At any
+prescribed finite set of primes the curves can be required to have
+split multiplicative reduction with prescribed lower bounds on their
+Tamagawa numbers. For any $\delta>0$ either family can be chosen to
+have $O(B^\delta)$ distinct curves of multiplicative $j$-height
+at most $B$.
+We prove the equivalence by an explicit transformation that preserves
+the logarithmic $abc$ defect up to a bounded loss. Unconditionally,
+the ordinary ratio $|\Delta_{\min}|/N^6$ is unbounded in both
+families.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+For coprime positive integers $a+b=c$ let $h=\log c$ and
+$r=\log\rad(abc)$. We use the formulation
+$h-r\le\eta h+O_\eta(1)$ of the integer $abc$ conjecture,
+for every $\eta>0$. For $j=m/q$ in lowest terms,
+$h(j)=\log\max(|m|,|q|)$. Write $N(E)$ for the conductor of
+an elliptic curve over $\mathbb Q$, and $c_p(E)$ for its
+Tamagawa number at $p$. A semistable curve has good or
+multiplicative reduction at every prime.
+
+\begin{theorem}\label{main}
+Fix a finite set $S$ of rational primes, integers $e_p\ge1$
+for $p\in S$, and a real $\delta>0$. There is an explicit
+map from all primitive positive $abc$ triples to two families
+$\mathcal F_{12},\mathcal F_8$ of elliptic curves over $\mathbb Q$.
+Each family satisfies the following conclusions.
+\begin{enumerate}
+\item Every curve is semistable. The torsion groups are
+$\mathbb Z/12\mathbb Z$ on $\mathcal F_{12}$ and
+$\mathbb Z/2\mathbb Z\times\mathbb Z/8\mathbb Z$ on $\mathcal F_8$.
+For every $p\in S$ there is split multiplicative reduction with
+$c_p(E)$ a multiple of $12$ and at least $12e_p$ on
+$\mathcal F_{12}$, or a multiple of $8$ and at least $8e_p$ on
+$\mathcal F_8$.
+\item With a fixed positive integer $n$ depending only on the
+chosen family,
+\[
+         h(j(E))=96n h+O(1),\qquad
+         \frac{h(j(E))}{6}-\log N(E)\ge h-r-O_n(1).
+\]
+The family contains $O_n(B^{1/(48n)})=O_n(B^\delta)$
+isomorphism classes with $\exp(h(j(E)))\le B$.
+\item On either family $\mathcal F$, the assertion
+$h(j(E))\le(6+\varepsilon)\log N(E)+O_{\varepsilon,\mathcal F}(1)$
+for every $\varepsilon>0$ is equivalent to the full integer
+$abc$ conjecture.
+\end{enumerate}
+\end{theorem}
+
+The equivalence between $abc$ and the modified Szpiro
+conjecture is classical. The numerator as well as the denominator
+of $j$ contributes to the height used here. Barrios
+\cite[Theorems~4.8 and 5.1]{Barrios} constructs infinite
+sequences of curves with modified Szpiro ratio greater than
+$6$ for all rational torsion groups. Barrios and Roy
+\cite{BarriosRoy} give local reduction formulas for the same
+torsion types. Our quantitative statement transfers the defect
+of every input triple into two explicit subfamilies with
+prescribed local conditions, yielding a restricted conjecture
+equivalent to the original one. The normal forms used to impose
+torsion are classical \cite{Kubert}. By Mazur's classification
+\cite{Mazur} the two groups attain the maximum cyclic order and
+the maximum cardinality of rational torsion, respectively.
+Fixed power maps also appear in the divisibility restriction
+of $abc$ \cite{vF}. The quadratic substitution used here
+controls the conductor and the reduction at the small primes.
+
+\section{The model with a point of order twelve}
+
+For a rational parameter $s$ with $0<s<1/7$, use the integral
+binary forms below, specialized at a coprime positive pair
+$(u,v)$ with $s=u/v$:
+\begin{align*}
+ A_1&=u^4+2u^3v-2u^2v^2+2uv^3-v^4,\\
+ A_2&=vu^2(u-v)(u^2+v^2)(u^2-uv+v^2),\\
+ A_3&=vu^5(u-v)(u+v)(u^2+v^2)(u^2-uv+v^2).
+\end{align*}
+The model is $y^2+A_1xy+A_3y=x^3+A_2x^2$.
+We verify the exact torsion order directly. At $(s,1)$,
+scaling from Tate normal form uses
+$L=s^3(s+1)$ and gives $A_1=(1-c_0)L$,
+$A_2=-b_0L^2$, $A_3=-b_0L^3$, with
+\[
+ c_0=-\frac{(s-1)(s^2-s+1)}{s^3(s+1)},\qquad
+ b_0=-\frac{(s-1)(s^2+1)(s^2-s+1)}{s^4(s+1)^2}.
+\]
+Scaling by $v$ gives the homogeneous model above.
+On $y^2+(1-c_0)xy-b_0y=x^3-b_0x^2$, the point
+$P=(0,0)$ has $2P=(b_0,b_0c_0)$ and
+$3P=(c_0,b_0-c_0)$. Its doubling slope at $3P$ is
+\[
+              \lambda=-\frac{b_0c_0+b_0-2c_0^2-c_0}
+                                     {b_0-c_0^2-c_0}.
+\]
+The denominator equals
+$(s-1)^3(s^2-s+1)/(s^6(s+1)^2)$ and is nonzero.
+Writing $(x_6,y_6)$ for $6P$, the doubling formulas give
+\[
+ x_6=\lambda^2+(1-c_0)\lambda+b_0-2c_0,qquad
+ y_6=-(\lambda+1-c_0)x_6-(b_0-c_0-\lambda c_0)+b_0 .
+\]
+Substituting gives $2y_6+(1-c_0)x_6-b_0=0$,
+so $6P$ is a finite point of order two. The point $2P$
+is finite and its corresponding expression is $b_0c_0\ne0$.
+Thus $P$ has order $12$.
+
+The discriminant and the reduced form of its factors are
+\begin{align*}
+ D(u,v)={}&u^{12}v^{12}(u-v)^6(u+v)^2(u^2+v^2)^3
+                  (u^2-4uv+v^2)(u^2-uv+v^2)^4,\\
+ G(u,v)={}&uv(u-v)(u+v)(u^2+v^2)
+                  (u^2-4uv+v^2)(u^2-uv+v^2).
+\end{align*}
+In particular $D$ is nonzero on $0<s<1/7$. Write
+$C_4=(A_1^2+4A_2)^2-24A_1A_3$. The displayed
+discriminant follows by expansion of the Weierstrass
+invariants. To record the arithmetic coprimality check,
+put $C_4(s)=C_4(s,1)$. The absolute resultants are
+\[
+\begin{array}{c|rrrrrr}
+ f &s&s-1&s+1&s^2+1&s^2-4s+1&s^2-s+1\\ \hline
+ |\operatorname{Res}(f,C_4(s))|
+ &1&2^4&2^4 3^2&2^8&2^8 3^4&3^4 .
+\end{array}
+\]
+Also $C_4(1,0)=1$. Thus a common prime divisor of $C_4(u,v)$
+and $D(u,v)$ must be $2$ or $3$, and neither divides $C_4(u,v)$
+if one of the coordinates vanishes modulo that prime.
+
+\section{Specialization, local conditions and the conductor}
+
+Choose $n\ge4$ even, with $1/(48n)\le\delta$, divisible by each
+$\varphi(p^{e_p})$ for $p\in S$, and sufficiently large that
+$n\ge e_p+2$ for every $p\in S$. This is a fixed choice.
+Arrange $a\le b$ and put $x=a^n$, $y=c^n$. Set
+\[
+ U=2x(x-y),\quad V=y(2x-y),\quad d=\gcd(U,V),\qquad
+                    (u,v)=(-U/d,-V/d).
+\]
+Here $d=1$ if $y$ is odd, and $d=2$ if $y$ is even.
+Indeed an odd prime common to $U,V$ would divide $x,y$.
+When $y$ is odd, $V$ is odd, and when $y$ is even,
+$x$ is odd, $v_2(U)=1$, and $v_2(V)\ge2$.
+Thus $(u,v)$ has mixed parity. Since $n$ is even, the
+projective reduction of $(x:y)$ modulo $3$ is
+$(0:1),(1:1)$, or $(1:0)$. The substitution sends each to a
+point with a zero coordinate. Hence $2$ and $3$ are also
+excluded from $\gcd(C_4(u,v),D(u,v))$. The model is globally
+minimal and semistable: at each prime dividing the
+discriminant the $c_4$-invariant is a unit, which is the
+criterion for a minimal model with multiplicative reduction
+\cite[Chapter VII, \S5]{Silverman}. It follows that
+\[
+       N(E)=\rad(D(u,v))=\rad(G(u,v)),\qquad
+       h(j(E))=\log\max(|C_4(u,v)|^3,|D(u,v)|).
+\]
+
+For each $p\in S$, at least one of $u,v$ is divisible by
+$p^{e_p}$. If $p$ divides $a$ or $c$ then $p^n\mid UV$,
+and division by $d^2$ leaves valuation at least $e_p$.
+If $p$ divides neither then $x\equiv y\pmod{p^{e_p}}$
+by Euler's theorem, so $p^{e_p}\mid U$ and the division by
+$d$ preserves this. In the latter case at $p=2$ we have
+$y$ odd and $d=1$. At any such prime let $w$ be the unit
+coordinate. The reduced model has $A_2=A_3=0$ and
+$A_1=\pm w^4$ with the sign depending on the vanishing coordinate.
+Its nodal tangents are $y=0$ and $y=-A_1x$, distinct and
+rational over the residue field. The reduction is split
+multiplicative. All discriminant factors other than the
+twelfth power of the vanishing coordinate are units.
+The Tamagawa number is the valuation of the minimal
+discriminant at this split multiplicative prime, proving
+the first assertion.
+
+For the conductor, the quadratic substitution satisfies
+\[
+           U^2+V^2=(2x^2-2xy+y^2)^2 .
+\]
+Thus when bounding $\rad(G(U,V))$ we can use a degree-$18$
+form instead of the degree-$20$ form $G(U,V)$. The product
+$UV=2xy(x-y)(2x-y)$ contributes the degree-$3$ factor
+$xy(x-y)$. The remaining homogeneous polynomial has degree
+$15$ and absolute value $O(y^{15})$ for $0<x<y$.
+Passing to $(u,v)$ can only remove prime divisors. Since
+$\rad(xy(x-y))\le n\rad(abc)c^{n-1}$, we obtain
+\[
+               N(E)\ll y^{15}\rad(xy(x-y))
+                        \ll n\rad(abc)c^{16n-1}.
+\]
+This saves exactly one factor of the input height on the
+logarithmic conductor scale.
+
+Since $0<x/y\le1/16$, we have
+$0<u/v\le15/112<1/7$ and $y^2/3\le v\le y^2$.
+The homogeneous forms $C_4^3,D$ have degree $48$ and
+no common projective zero in characteristic zero, as the
+resultant check shows. Consequently the maximum of their
+absolute values on $(u/v,1)$ for $0\le u/v\le1/7$ is bounded
+above and bounded below by positive absolute constants.
+Hence $h(j(E))=48\log v+O(1)=96n\log c+O(1)$.
+Together with the conductor inequality this gives the defect
+bound. To count curves of height at most $B$ it suffices
+to count input pairs $a,c$ with $c\ll B^{1/(96n)}$.
+
+\section{Full rational two-torsion and a point of order eight}
+
+Keep the same pair $(u,v)$ and put
+$L=u^2-v^2$, $M=2uv$, $W=u^2+v^2$, so $L^2+M^2=W^2$.
+Start with
+\[
+                       y^2=x(x+L^4)(x+M^4).
+\]
+The point $(L^2M^2,L^2M^2(L^2+M^2))$ doubles to $(0,0)$:
+the line of slope $L^2+M^2$ through the origin is tangent
+at that point. The three differences of its $x$-coordinate
+from the roots $0,-L^4,-M^4$ are
+$(LM)^2,(LW)^2,(MW)^2$. By the rational halving criterion
+for a split cubic \cite[Chapter X, \S1]{Silverman}, it has
+a rational half, of order eight. The roots give full
+rational two-torsion. Mazur's theorem identifies the exact
+torsion group here and gives $\mathbb Z/12\mathbb Z$ for
+the previous family.
+
+As $u,v$ have mixed parity, $L$ is odd and $M$ is divisible by
+$4$. The change $x=4X$, $y=8Y+4X$ gives the integral equation
+\[
+ Y^2+XY=X^3+\frac{L^4+M^4-1}{4}X^2+\frac{L^4M^4}{16}X
+\]
+with invariants
+\[
+ c_4=L^8-L^4M^4+M^8,qquad
+ \Delta=2^{-8}L^8M^8(L^4-M^4)^2 .
+\]
+Here $L,M$ are nonzero, and $L^4\ne M^4$ on $0<u/v<1/7$.
+At $2$ the $c_4$-invariant is a unit.
+At an odd prime, $L$ and $M$ cannot vanish together on a
+primitive pair. If one of them vanishes or if
+$L^4=M^4$ in the residue field, then $c_4$ is a unit.
+This proves semistability and global minimality. At odd
+$p\in S$, $M$ vanishes and $L$ is a unit, giving split
+tangents $y=\pm L^2x$ in the starting model and
+$v_p(\Delta)=8v_p(uv)\ge8e_p$. At $2$ the integral model
+reduces to $Y^2+XY=X^3$ with split tangents, and
+$v_2(\Delta)=8(v_2(M)-1)=8v_2(uv)$.
+
+Using $L^2+M^2=W^2$, the reduced factors of the discriminant
+give
+\[
+ N(E)\le 2\rad\bigl(uv(u-v)(u+v)(u^2-2uv-v^2)
+                       (u^2+2uv-v^2)(u^2+v^2)\bigr).
+\]
+The binary form here has degree $10$ and contains
+$uv$ and $u^2+v^2$. Substitution of $(U,V)$ therefore gives
+the same conductor bound $N(E)\ll n\rad(abc)c^{16n-1}$,
+using the same square factor and removing $xy(x-y)$.
+The maximum of $|c_4|^3$ and $|\Delta|$ at the projective
+parameter again defines a height of degree $48$ with a
+bounded error: a common zero would force $L=M=0$ on the
+projective line, which is impossible in characteristic zero.
+This proves the same height, defect and counting assertions.
+
+\section{Equivalence and an unconditional consequence}
+
+Suppose the sharp $j$-height bound holds on this family.
+From $N(E)\ll n\rad(abc)c^{16n-1}\ll_n c^{16n+2}$ and the
+defect inequality, we obtain
+\[
+           h-r\le\frac{\varepsilon}{6}\log N(E)
+                        +O_{n,\varepsilon}(1)
+                 \le\frac{(16n+2)\varepsilon}{6}h
+                        +O_{n,\varepsilon}(1).
+\]
+The desired $\eta$ is arbitrary, so the integer $abc$
+conjecture follows.
+
+Conversely assume integer $abc$ and take a global minimal
+model of any semistable elliptic curve over $\mathbb Q$.
+When $c_4c_6\ne0$, use the signed relation
+$c_4^3-c_6^2=1728\Delta$ and define
+$M=\max(|c_4|^3,|c_6|^2,1728|\Delta|)$.
+The common divisor of the three terms divides $1728$.
+Indeed at bad primes $c_4$ is a unit, and at good primes
+the valuation of $1728\Delta$ is that of $1728$.
+After normalization and reordering, $abc$ applies to a
+positive primitive sum. Its radical is at most
+$6N(E)|c_4c_6|\le6N(E)M^{5/6}$. Thus
+$M\ll_\eta(N(E)M^{5/6})^{1+\eta}$.
+Allowing small enough $\eta>0$ gives
+$h(j(E))\le\log M\le(6+\varepsilon)\log N(E)+O_\varepsilon(1)$.
+If either invariant vanishes then $j$ is $0$ or $1728$,
+so the same bound is immediate. This proves Theorem~\ref{main}.
+
+\begin{corollary}
+Every family in Theorem~\ref{main} contains infinitely many
+curves satisfying
+\[
+             \exp(h(j(E)))\gg_n N(E)^6\,h(j(E))^6 .
+\]
+\end{corollary}
+\begin{proof}
+Take $a=1$, $c=3^{2^k}$, $b=c-1$. For $k\ge1$ one has
+$v_2(c-1)=k+2$ by factoring the difference of squares
+successively. Hence $c/\rad(abc)\gg 2^k$.
+Theorem~\ref{main} gives
+$\exp(h(j(E))/6)/N(E)\gg_n2^k$ and
+$h(j(E))=96n\,2^k\log3+O(1)$. Raising the first bound
+to the sixth power proves the assertion.
+\end{proof}
+
+\begin{corollary}
+For every choice of the local conditions in Theorem~\ref{main},
+each family contains infinitely many curves with
+\[
+  |\Delta_{\min}(E)|\gg_n
+       N(E)^6\bigl(\log\log |\Delta_{\min}(E)|\bigr)^6 .
+\]
+\end{corollary}
+
+\begin{proof}
+For inputs with $1/9\le a/c\le1/4$, the ratio $u/v$
+stays in a closed subinterval of $(0,1/7)$ depending only on $n$.
+The binary discriminant in either model has degree $48$ and
+no zeros on this interval. Thus
+$\log|\Delta_{\min}(E)|=96n\log c+O_n(1)$ by minimality.
+The same conductor estimate gives
+\[
+              \frac{|\Delta_{\min}(E)|}{N(E)^6}
+                         \gg_n \left(\frac{c}{\rad(abc)}\right)^6.
+\]
+
+For $k\ge1$ put $m=4\cdot5^{k-1}$. By Dirichlet approximation,
+there are positive integers $i,j=O(m)$ with
+$0<d=|i\log 2-j\log 3|\le(log 3-\log 2)/(2m)$.
+Also $d\ge1/\max(2^i,3^j)\ge\exp(-C m)$ for an absolute $C$,
+since $2^i$ and $3^j$ are distinct integers.
+Choose $q=\lceil\log 2/(md)\rceil$ and order
+$2^{imq},3^{jmq}$ as $A>B$. Then $2\le A/B<3$,
+$\log A\le \exp(C' m)$ for an absolute $C'$, and
+$A\equiv B\equiv1\pmod{5^k}$.
+The primitive triple
+\[
+                    (A-B)^2+4AB=(A+B)^2
+\]
+has first summand between $1/9$ and $1/4$ of the sum.
+Its radical is at most $6(A^2-B^2)/5^{k-1}$, because
+$5^k\mid A-B$. Hence $c/\rad(abc)\gg5^k\gg m$.
+On the output, $\log|\Delta_{\min}(E)|\ll_n\log A$, so
+$\log\log|\Delta_{\min}(E)|\ll_n m$.
+The displayed ratio bound now yields the claimed inequality.
+\end{proof}
+
+\section*{Verification and provenance}
+The theorems are supported by the written proofs. The accompanying
+SymPy and PARI/GP checks verify the symbolic identities and selected
+integer specializations, including instances of the local conditions.
+The proofs have not been formalized in Lean. OpenAI Codex assisted
+with exploratory calculations, proof development, drafting and the
+reproducibility files. This preprint develops a separate result from
+the congruence and prime-support investigations in \cite{EarlierABC}.
+
+\begin{thebibliography}{9}
+\bibitem{EarlierABC} T. Maciejewski, \emph{Congruence certificates
+and infinite prime supports for the $S$-unit equation},
+\href{https://certxiv.org/abs/certxiv:2612.00031v3}{certXiv:2612.00031v3}.
+\bibitem{Barrios} A.~J. Barrios, \emph{Good elliptic curves with a
+specified torsion subgroup}, J. Number Theory 242 (2023), 21--43.
+\href{https://doi.org/10.1016/j.jnt.2022.07.009}{doi:10.1016/j.jnt.2022.07.009}.
+\bibitem{BarriosRoy} A.~J. Barrios and M. Roy, \emph{Local data of
+rational elliptic curves with nontrivial torsion}, Pacific J. Math.
+318 (2022), 1--42.
+\href{https://doi.org/10.2140/pjm.2022.318.1}{doi:10.2140/pjm.2022.318.1}.
+\raggedright
+\bibitem{Kubert} D.~S. Kubert, \emph{Universal bounds on the torsion
+of elliptic curves}, Proc. London Math. Soc. 33 (1976), 193--237.
+\href{https://doi.org/10.1112/plms/s3-33.2.193}{doi:10.1112/plms/s3-33.2.193}.
+\bibitem{Mazur} B. Mazur, \emph{Modular curves and the Eisenstein
+ideal}, Publ. Math. IH\'ES 47 (1977), 33--186.
+\bibitem{Silverman} J.~H. Silverman, \emph{The Arithmetic of
+Elliptic Curves}, 2nd ed., Springer, 2009.
+\bibitem{vF} M. van Frankenhuijsen, \emph{Two restricted ABC
+conjectures}, J. Number Theory 221 (2021), 424--446.
+\href{https://doi.org/10.1016/j.jnt.2020.10.020}{doi:10.1016/j.jnt.2020.10.020}.
+\end{thebibliography}
+\end{document}

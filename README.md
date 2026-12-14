@@ -1,0 +1,23 @@
+# The abc Conjecture on Semistable Elliptic Curves with Large Rational Torsion
+
+Preprint by Tom Maciejewski · December 14, 2026
+
+The paper reduces the integer abc conjecture to a sharp j-invariant height bound in either of two explicit semistable elliptic-curve families. Their rational torsion groups are C12 and C2 × C8. The construction permits prescribed split multiplicative reduction and lower bounds on Tamagawa numbers. The remaining height inequality is open.
+
+- [Preprint PDF](abc-large-torsion.pdf)
+- [LaTeX source](abc-torsion.tex)
+- [Exact verification script](check_models.py)
+- [Earlier paper on congruence certificates and prime supports](https://certxiv.org/abs/certxiv:2612.00031v3)
+
+## Reproducing the checks
+
+Use Python 3, SymPy 1.14.0, and PARI/GP 2.17.3. Install the Python dependency and put `gp` on your path, then run:
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 check_models.py
+```
+
+The script checks polynomial and doubling identities symbolically and uses PARI/GP to verify sample torsion groups and local reduction data. The general theorems are established by the written proofs. They have not been formalized in Lean.
+
+To build the PDF with LaTeX, run `pdflatex abc-torsion.tex` twice. The manuscript uses standard AMS LaTeX packages and has no external bibliography file.
