@@ -1,1 +1,1 @@
-{"lean":[],"requirements":["sympy==1.14.0"],"checks":[{"run":"check_models.py","args":["--symbolic-only"],"timeout_seconds":45}]}
+{"lean":[],"checks":[{"run":"replay_certxiv.py","timeout_seconds":45}]}
